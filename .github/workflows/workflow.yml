@@ -19,7 +19,7 @@ concurrency:
 
 env:
   BASE_IMAGE_REVISION: r23
-  NGINX131: '1.31.10'
+  NGINX131: '1.31.11'
   NGINX130: '1.30.8'
 
 jobs:

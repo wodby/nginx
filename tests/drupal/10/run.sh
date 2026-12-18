@@ -23,6 +23,9 @@ docker compose up -d
 
 nginx_exec make check-ready -f /usr/local/bin/actions.mk
 
+source ../wait-for-backend.sh
+wait_for_backend
+
 # TODO: check endpoints of installed Drupal
 
 echo "Checking Drupal endpoints"

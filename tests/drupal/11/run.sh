@@ -23,6 +23,9 @@ docker compose up -d
 
 nginx_exec make check-ready -f /usr/local/bin/actions.mk
 
+source ../wait-for-backend.sh
+wait_for_backend
+
 drupal_exec mkdir -p web/sites/abc/modules/contrib/test
 drupal_exec mkdir -p web/modules/contrib/test
 drupal_exec touch web/sites/abc/modules/contrib/test/CHANGELOG.md

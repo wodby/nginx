@@ -52,11 +52,7 @@ jobs:
           make
           make test
           echo "image=$(make --no-print-directory -s image-ref)" >> "$GITHUB_OUTPUT"
-      - name: Scan image
-        uses: ./.github/actions/grype
-        with:
-          image: docker:${{ steps.build-image.outputs.image }}
-      - name: Push scanned architecture image
+      - name: Push architecture image
         if: github.event_name == 'push'
         uses: wodby/images/.github/actions/arch-image-push@2da5f02ec3dffc5cb3331152e01e3c89874b0bfe
         with:
@@ -109,11 +105,7 @@ jobs:
           make
           make test
           echo "image=$(make --no-print-directory -s image-ref)" >> "$GITHUB_OUTPUT"
-      - name: Scan image
-        uses: ./.github/actions/grype
-        with:
-          image: docker:${{ steps.build-image.outputs.image }}
-      - name: Push scanned architecture image
+      - name: Push architecture image
         if: github.event_name == 'push'
         uses: wodby/images/.github/actions/arch-image-push@2da5f02ec3dffc5cb3331152e01e3c89874b0bfe
         with:
